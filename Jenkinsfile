@@ -13,8 +13,6 @@ pipeline {
     GIT_COMMIT_SHORT = sh(returnStdout: true, script:"git rev-parse --short=7 HEAD").trim()
     GIT_COMMIT_SUBJECT = sh(returnStdout: true, script:"git log --format=%s -n 1 HEAD").trim()
     GIT_COMMIT_AUTHOR = sh(returnStdout: true, script:"git log --format='%an' -n 1 HEAD").trim()
-    GIT_COMMIT_SUMMARY = "`<https://github.com/Kaggle/docker-python/commit/${GIT_COMMIT}|${GIT_COMMIT_SHORT}>` ${GIT_COMMIT_SUBJECT} - ${GIT_COMMIT_AUTHOR}"
-    MATTERMOST_CHANNEL = sh(returnStdout: true, script: "if [[ \"${GIT_BRANCH}\" == \"main\" ]]; then echo \"#kernelops\"; else echo \"#builds\"; fi").trim()
     // Use dev branch names as tags, but replace '/' with '-' using sed since docker images don't support forward slash
     PRETEST_TAG = sh(returnStdout: true, script: "if [[ \"${GIT_BRANCH}\" == \"main\" ]]; then echo \"ci-pretest\"; else echo \"${GIT_BRANCH}-pretest\" | sed 's/\\//-/g'; fi").trim()
     STAGING_TAG = sh(returnStdout: true, script: "if [[ \"${GIT_BRANCH}\" == \"main\" ]]; then echo \"staging\"; else echo \"${GIT_BRANCH}-staging\" | sed 's/\\//-/g'; fi").trim()
@@ -182,13 +180,78 @@ pipeline {
 
   post {
     failure {
-      mattermostSend color: 'danger', message: "*<${env.BUILD_URL}console|${JOB_NAME} failed>* ${GIT_COMMIT_SUMMARY} @dockerops", channel: env.MATTERMOST_CHANNEL
+      script {
+        if (env.GIT_BRANCH == 'main') {
+          notifyChat('FAILED', 'red', 'failed')
+        }
+      }
     }
     success {
-      mattermostSend color: 'good', message: "*<${env.BUILD_URL}console|${JOB_NAME} passed>* ${GIT_COMMIT_SUMMARY} @dockerops", channel: env.MATTERMOST_CHANNEL
+      script {
+        if (env.GIT_BRANCH == 'main') {
+          notifyChat('PASSED', 'green', 'passed')
+        }
+      }
     }
     aborted {
-      mattermostSend color: 'warning', message: "*<${env.BUILD_URL}console|${JOB_NAME} aborted>* ${GIT_COMMIT_SUMMARY} @dockerops", channel: env.MATTERMOST_CHANNEL
+      script {
+        if (env.GIT_BRANCH == 'main') {
+          notifyChat('ABORTED', 'amber', 'aborted')
+        }
+      }
     }
+  }
+}
+
+void notifyChat(String status, String color, String outcome) {
+  withEnv([
+    "CHAT_STATUS=${status}",
+    "CHAT_COLOR=${color}",
+    "CHAT_OUTCOME=${outcome}",
+  ]) {
+    sh '''#!/bin/bash
+set -euo pipefail
+PAYLOAD=$(python3 - <<'EOF'
+import json
+import os
+
+job_name = os.environ.get("JOB_NAME") or "jenkins"
+build_url = os.environ.get("BUILD_URL", "")
+commit = os.environ.get("GIT_COMMIT", "")
+short_sha = os.environ.get("GIT_COMMIT_SHORT", "")
+subject = os.environ.get("GIT_COMMIT_SUBJECT", "")
+author = os.environ.get("GIT_COMMIT_AUTHOR", "")
+outcome = os.environ["CHAT_OUTCOME"]
+
+commit_url = f"https://github.com/Kaggle/docker-python/commit/{commit}" if commit else ""
+console_url = f"{build_url}console" if build_url else ""
+
+parts = [f"**{job_name} {outcome}**"]
+if short_sha and commit_url:
+    parts.append(f"([{short_sha}]({commit_url}))")
+if subject:
+    parts.append(subject)
+if author:
+    parts.append(f"- {author}")
+
+links = []
+if console_url:
+    links.append({"label": "Console", "url": console_url})
+if commit_url:
+    links.append({"label": "Commit", "url": commit_url})
+
+print(json.dumps({
+    "channel": "kernelops",
+    "sender": "jenkins",
+    "status": os.environ["CHAT_STATUS"],
+    "color": os.environ["CHAT_COLOR"],
+    "text": " ".join(parts),
+    "links": links,
+    "cardStyle": "compact",
+}))
+EOF
+)
+gcloud pubsub topics publish projects/kaggle-cicd/topics/chat-notifications --message="$PAYLOAD" || echo "WARNING: failed to publish chat notification" >&2
+'''
   }
 }
