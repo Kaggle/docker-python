@@ -1,0 +1,36 @@
+{
+  "task_id": "chavezcalderon-20261203213637-748412dd",
+  "agent_type": "claude",
+  "session_id": "56a04d68-50e5-4dc4-a2df-aa4e10aa79ec",
+  "updated_at": "2026-12-03T22:53:44Z",
+  "resume_command": "claude --resume 56a04d68-50e5-4dc4-a2df-aa4e10aa79ec",
+  "usage": {
+    "total_cost_usd": 7.504188400000001,
+    "input_tokens": 228,
+    "model_usage": {
+      "claude-opus-5-5@default": {
+        "maxOutputTokens": 128000,
+        "costUSD": 7.504188400000001,
+        "inputTokens": 228,
+        "outputTokens": 114374,
+        "thinkingTokens": 51883,
+        "costBasis": "list",
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheReadInputTokens": 10712882,
+        "provider": "vertex",
+        "cacheCreationInputTokens": 614644,
+        "contextWindow": 1000000,
+        "canonicalModel": "claude-opus-5-5",
+        "webSearchRequests": 0,
+        "cacheCreationEphemeral5mInputTokens": 614644
+      }
+    },
+    "output_tokens": 114374,
+    "duration_ms": 933171,
+    "cache_read_input_tokens": 10712882,
+    "cache_creation_input_tokens": 614644,
+    "num_turns": 89,
+    "duration_api_ms": 1132716
+  },
+  "agy_usage_totals_by_conversation": {}
+}
