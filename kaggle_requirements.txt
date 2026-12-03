@@ -45,7 +45,9 @@ google-cloud-videointelligence
 google-cloud-vision
 google-genai
 gpxpy
-h2o
+# h2o 3.48+ refuses to start its local server without a commercial H2O license
+# (H2O_LICENSE_KEY / license.sig). 3.46.x is the last release that runs without one.
+h2o<3.48
 haversine
 hep-ml
 igraph
