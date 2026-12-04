@@ -6,8 +6,6 @@ Janome
 PyArabic
 PyUpSet
 Pympler
-Rtree
-shapely
 SimpleITK
 TPOT
 Wand
@@ -18,9 +16,6 @@ category-encoders
 cesium
 comm
 cytoolz
-# Older versions of datasets fail with "Loading a dataset cached in a LocalFileSystem is not supported"
-# https://stackoverflow.com/questions/77433096/notimplementederror-loading-a-dataset-cached-in-a-localfilesystem-is-not-suppor
-datasets>=2.14.6
 deap
 dipy
 docker
@@ -43,7 +38,6 @@ google-adk[a2a,eval]>=1.21.0
 google-cloud-aiplatform
 google-cloud-videointelligence
 google-cloud-vision
-google-genai
 gpxpy
 # h2o 3.48+ refuses to start its local server without a commercial H2O license
 # (H2O_LICENSE_KEY / license.sig). 3.46.x is the last release that runs without one.
@@ -71,15 +65,12 @@ kaggle>=1.8.3
 kaggle-environments
 kagglehub[pandas-datasets,hf-datasets,signing]>=0.4.2
 keras-cv
-keras-nlp
 keras-tuner
 kornia
 langid
-libpysal
 lime
 line_profiler
 mamba
-matplotlib
 mlcrate
 mne
 mpld3
@@ -128,7 +119,6 @@ qtconsole
 ray
 rgf-python
 s3fs
-scikit-learn
 scikit-multilearn
 scikit-optimize
 scikit-plot
@@ -138,11 +128,8 @@ squarify
 # tensorflow-io was dropped when the base image moved to Python 3.13. Its last
 # release (0.37.1, 2024-07-01) declares requires_python <3.13 and ships no cp313
 # wheels, and the project is unmaintained.
-# Must be compatible with torch version: https://github.com/meta-pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec
-torchcodec==0.11.0
 torchinfo
 torchmetrics
-torchtune
 transformers>=5.0.0
 # The base image ships urllib3 2.5; pin up to a newer release.
 # Remove once the base image ships >=2.7 itself.
