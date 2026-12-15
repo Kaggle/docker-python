@@ -2,35 +2,35 @@
   "task_id": "rosbo-20261215174004-85446f16",
   "agent_type": "claude",
   "session_id": "91cc2d8b-4f5c-49e8-9186-e6dbddbfb1a9",
-  "updated_at": "2026-12-15T17:46:16Z",
+  "updated_at": "2026-12-15T17:48:03Z",
   "resume_command": "claude --resume 91cc2d8b-4f5c-49e8-9186-e6dbddbfb1a9",
   "usage": {
-    "input_tokens": 88,
-    "output_tokens": 14099,
+    "input_tokens": 98,
+    "output_tokens": 14808,
     "model_usage": {
       "claude-opus-5-5@default": {
         "cacheCreationEphemeral1hInputTokens": 0,
         "costBasis": "list",
         "webSearchRequests": 0,
-        "cacheCreationEphemeral5mInputTokens": 177656,
-        "thinkingTokens": 3468,
-        "outputTokens": 14099,
+        "cacheCreationEphemeral5mInputTokens": 180555,
+        "thinkingTokens": 3603,
+        "outputTokens": 14808,
         "contextWindow": 1000000,
-        "costUSD": 1.4383312,
+        "costUSD": 1.528146,
         "canonicalModel": "claude-opus-5-5",
         "maxOutputTokens": 128000,
-        "inputTokens": 88,
+        "inputTokens": 98,
         "provider": "vertex",
-        "cacheCreationInputTokens": 177656,
-        "cacheReadInputTokens": 1338596
+        "cacheCreationInputTokens": 180555,
+        "cacheReadInputTokens": 1644095
       }
     },
-    "duration_ms": 108342,
-    "duration_api_ms": 164618,
-    "cache_read_input_tokens": 1338596,
-    "total_cost_usd": 1.4383312,
-    "cache_creation_input_tokens": 177656,
-    "num_turns": 26
+    "duration_ms": 120703,
+    "duration_api_ms": 175038,
+    "cache_read_input_tokens": 1644095,
+    "total_cost_usd": 1.528146,
+    "cache_creation_input_tokens": 180555,
+    "num_turns": 31
   },
   "agy_usage_totals_by_conversation": {}
 }
