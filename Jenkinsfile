@@ -252,7 +252,9 @@ payload = {
     "links": links,
     "cardStyle": "compact",
 }
-mention = os.environ["CHAT_MENTION"]
+# withEnv(["CHAT_MENTION="]) unsets the variable instead of setting it to "", so it is
+# absent whenever no mention is requested (e.g. the success/aborted notifications).
+mention = os.environ.get("CHAT_MENTION", "")
 if mention:
     payload["summaryText"] = mention
 
