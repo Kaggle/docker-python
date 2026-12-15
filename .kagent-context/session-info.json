@@ -1,0 +1,36 @@
+{
+  "task_id": "rosbo-20261215174004-85446f16",
+  "agent_type": "claude",
+  "session_id": "91cc2d8b-4f5c-49e8-9186-e6dbddbfb1a9",
+  "updated_at": "2026-12-15T17:42:06Z",
+  "resume_command": "claude --resume 91cc2d8b-4f5c-49e8-9186-e6dbddbfb1a9",
+  "usage": {
+    "input_tokens": 60,
+    "output_tokens": 10068,
+    "model_usage": {
+      "claude-opus-5-5@default": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheReadInputTokens": 603123,
+        "costBasis": "list",
+        "webSearchRequests": 0,
+        "cacheCreationEphemeral5mInputTokens": 165315,
+        "outputTokens": 10068,
+        "contextWindow": 1000000,
+        "costUSD": 1.1487996,
+        "canonicalModel": "claude-opus-5-5",
+        "maxOutputTokens": 128000,
+        "inputTokens": 60,
+        "provider": "vertex",
+        "cacheCreationInputTokens": 165315,
+        "thinkingTokens": 1823
+      }
+    },
+    "duration_ms": 50365,
+    "duration_api_ms": 112241,
+    "cache_read_input_tokens": 603123,
+    "total_cost_usd": 1.1487996,
+    "cache_creation_input_tokens": 165315,
+    "num_turns": 12
+  },
+  "agy_usage_totals_by_conversation": {}
+}

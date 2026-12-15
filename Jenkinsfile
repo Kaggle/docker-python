@@ -182,32 +182,35 @@ pipeline {
     failure {
       script {
         if (env.GIT_BRANCH == 'main') {
-          notifyChat('FAILED', 'red', 'failed')
+          notifyChat('FAILED', 'red', 'failed', 'k/kkb-pps')
         }
       }
     }
     success {
       script {
         if (env.GIT_BRANCH == 'main') {
-          notifyChat('PASSED', 'green', 'passed')
+          notifyChat('PASSED', 'green', 'passed', '')
         }
       }
     }
     aborted {
       script {
         if (env.GIT_BRANCH == 'main') {
-          notifyChat('ABORTED', 'amber', 'aborted')
+          notifyChat('ABORTED', 'amber', 'aborted', '')
         }
       }
     }
   }
 }
 
-void notifyChat(String status, String color, String outcome) {
+// `mention` (e.g. 'k/<group>') is sent as summaryText, which RoBot posts as the message text
+// above the card. k/<group> mention expansion only reads message text, not card widgets.
+void notifyChat(String status, String color, String outcome, String mention) {
   withEnv([
     "CHAT_STATUS=${status}",
     "CHAT_COLOR=${color}",
     "CHAT_OUTCOME=${outcome}",
+    "CHAT_MENTION=${mention}",
   ]) {
     sh '''#!/bin/bash
 set -euo pipefail
@@ -240,7 +243,7 @@ if console_url:
 if commit_url:
     links.append({"label": "Commit", "url": commit_url})
 
-print(json.dumps({
+payload = {
     "channel": "kernelops",
     "sender": "jenkins",
     "status": os.environ["CHAT_STATUS"],
@@ -248,7 +251,12 @@ print(json.dumps({
     "text": " ".join(parts),
     "links": links,
     "cardStyle": "compact",
-}))
+}
+mention = os.environ["CHAT_MENTION"]
+if mention:
+    payload["summaryText"] = mention
+
+print(json.dumps(payload))
 EOF
 )
 gcloud pubsub topics publish projects/kaggle-cicd/topics/chat-notifications --message="$PAYLOAD" || echo "WARNING: failed to publish chat notification" >&2
