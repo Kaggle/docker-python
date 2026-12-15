@@ -182,7 +182,7 @@ pipeline {
     failure {
       script {
         if (env.GIT_BRANCH == 'main') {
-          notifyChat('FAILED', 'red', 'failed', 'k/kkb-pps')
+          notifyChat('FAILED', 'red', 'failed', 'k/kkb-ops')
         }
       }
     }
