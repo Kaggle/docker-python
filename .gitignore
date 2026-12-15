@@ -3,6 +3,7 @@
 .vscode
 .mypy_cache
 .generated
+.kagent-context/
 
 # Claude Code
 .claude/settings.local.json
