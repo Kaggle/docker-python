@@ -84,7 +84,7 @@ mlcrate
 mne
 mpld3
 # b/274619697: learntools requires a specific nbconvert right now
-nbconvert==6.4.5
+nbconvert==6.5.1
 nbdev
 # nbdev -> aai-octavo 0.0.8 imports pyskills.core._fmt_sect, which was removed in
 # pyskills 0.0.59, so `import nbdev` fails. Unpin once aai-octavo ships a fix.
