@@ -65,3 +65,14 @@ readonly LABEL
 set -x
 docker tag "${SOURCE_IMAGE_TAG}" "${TARGET_IMAGE}:${LABEL}"
 gcloud docker -- push "${TARGET_IMAGE}:${LABEL}"
+
+# Apply sample-public-image-<sha256> lifecycle tags on public CPU pushes.
+if [[ "${TARGET_IMAGE}" == gcr.io/kaggle-images/* ]]; then
+  DIGEST=$(gcloud container images describe "${TARGET_IMAGE}:${LABEL}" --format='value(image_summary.digest)')
+  gcloud container images add-tag --quiet "${TARGET_IMAGE}@${DIGEST}" "${TARGET_IMAGE}:sample-public-image-${DIGEST#sha256:}"
+  CHILDREN=$(docker manifest inspect "${TARGET_IMAGE}@${DIGEST}" \
+    | python3 -c 'import json,sys; d=json.load(sys.stdin); print("\n".join(m["digest"] for m in d.get("manifests",[]) if (m.get("platform") or {}).get("os") not in (None,"","unknown")))')
+  for CHILD in ${CHILDREN}; do
+    gcloud container images add-tag --quiet "${TARGET_IMAGE}@${CHILD}" "${TARGET_IMAGE}:sample-public-image-${CHILD#sha256:}"
+  done
+fi
