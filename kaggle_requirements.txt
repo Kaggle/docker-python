@@ -89,6 +89,10 @@ nbdev
 # nbdev -> aai-octavo 0.0.8 imports pyskills.core._fmt_sect, which was removed in
 # pyskills 0.0.59, so `import nbdev` fails. Unpin once aai-octavo ships a fix.
 pyskills<0.0.59
+# nbdev -> aai-octavo 0.0.8 imports mdhtml.md2html.mdhtml2dom, which was removed in
+# mdhtml 0.3.0, breaking `import nbdev` and `pytest` plugin loading. Unpin once
+# aai-octavo ships a fix.
+mdhtml<0.3.0
 nilearn
 olefile
 onnx
